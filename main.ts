@@ -21,5 +21,8 @@ const clean = LINE.trim();
 const n = [...clean].length;
 if (n < 1 || n > 140) throw new Error(`excuse is ${n} characters, gate needs 1-140`);
 if (clean.includes('\n')) throw new Error('excuse must be one line');
-writeFileSync(join(outDir, 'entry.txt'), clean, 'utf8');
-console.log(`wrote entry.txt (${n} chars)`);
+// Collapse any accidental double spaces from the word list so the line
+// stays clean even if a word is edited later.
+const single = clean.replace(/ {2,}/g, ' ');
+writeFileSync(join(outDir, 'entry.txt'), single, 'utf8');
+console.log(`wrote entry.txt (${[...single].length} chars)`);
